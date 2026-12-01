@@ -44,7 +44,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Cursor.CloudAgents.HttpClients" Version="11.0.185" />
-        <PackageReference Include="Soenneker.Cursor.CloudAgents.OpenApiClient" Version="11.0.97" />
+        <PackageReference Include="Soenneker.Cursor.CloudAgents.HttpClients" Version="11.0.186" />
+        <PackageReference Include="Soenneker.Cursor.CloudAgents.OpenApiClient" Version="11.0.98" />
     </ItemGroup>
 </Project>
