@@ -20,9 +20,10 @@ public sealed class CursorCloudAgentsOpenApiClientUtil : ICursorCloudAgentsOpenA
 
     public CursorCloudAgentsOpenApiClientUtil(ICursorCloudAgentsOpenApiHttpClient httpClientUtil, IConfiguration configuration)
     {
-        _client = new AsyncSingleton<CursorCloudAgentsOpenApiClient>(async token =>
+        _client = new AsyncSingleton<CursorCloudAgentsOpenApiClient>(httpClientUtil, static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
+            var clientProvider = (ICursorCloudAgentsOpenApiHttpClient)state;
+            HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
             var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
 
