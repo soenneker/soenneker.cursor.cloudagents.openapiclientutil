@@ -16,6 +16,7 @@ namespace Soenneker.Cursor.CloudAgents.OpenApiClientUtil;
 ///<inheritdoc cref="ICursorCloudAgentsOpenApiClientUtil"/>
 public sealed class CursorCloudAgentsOpenApiClientUtil : ICursorCloudAgentsOpenApiClientUtil
 {
+    private static readonly AnonymousAuthenticationProvider _authenticationProvider = new();
     private readonly AsyncSingleton<CursorCloudAgentsOpenApiClient> _client;
 
     public CursorCloudAgentsOpenApiClientUtil(ICursorCloudAgentsOpenApiHttpClient httpClientUtil, IConfiguration configuration)
@@ -25,7 +26,7 @@ public sealed class CursorCloudAgentsOpenApiClientUtil : ICursorCloudAgentsOpenA
             var clientProvider = (ICursorCloudAgentsOpenApiHttpClient)state;
             HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
+            var requestAdapter = new HttpClientRequestAdapter(_authenticationProvider, httpClient: httpClient);
 
             return new CursorCloudAgentsOpenApiClient(requestAdapter);
         });
